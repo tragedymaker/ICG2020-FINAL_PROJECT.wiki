@@ -32,5 +32,9 @@
 由於一共有三種怪物，且其速度以及血量初始值還有最初的角度都不同，因此為求方便直接做三個scripts分別描述與紀錄他們的資訊，但內容大同小異。  
 在monster_XX.cs中，主要是先定義怪物一開始進場需要轉到面向土地的位置，並且描述不同動畫間的切換，包括行走中以及攻擊。有趣的一點是，若是怪物在被消滅後直接destory它的話，土地無法感應到接收到ontriggerexit，因此會一直呈現在trigger的狀態，因此我們讓怪物在血量歸零時會先位移到畫面外再destory，這樣土地就會先觸發ontriggerexit了。另外由於一些不清楚的原因雖然怪物會先被移開再destroy，但有時土地依然會沒有接收到ontriggerexit，因此我們重複使其迭代兩次(bool died與died2)才克服這個困難。而怪物在破壞其眼前的土地後會轉而朝向(0,0,0)繼續前進。  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/monsterbehavior.JPG)  
-另外我們也會在trigger時判斷觸發的對象是否為ground，若為ground則停止其行動，若否則表示撞到其他怪物，無視該處發並繼續前進
+另外我們也會在trigger時判斷觸發的對象是否為ground，若為ground則停止其行動，若否則表示撞到其他怪物，無視該處發並繼續前進。  
+
+而在monster_generator.cs中，時間一到便會產生一個隨機數，並在四個角落的底線地方以那個隨機數作為怪物的初始位置。決定怪物的生成種類也是依一定比例隨機生成一個float並判斷其區間，同時根據關卡不同，怪物的比例會改變，生成時間亦會加快。  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/monster_generator.JPG)  
+
 ###

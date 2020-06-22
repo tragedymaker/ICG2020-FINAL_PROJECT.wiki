@@ -17,7 +17,7 @@
 最大限度的種植作物，並依據目前土地的血量決定欲種植的作物(因為報酬高的受到攻擊時傷害也高)，剩下就是比拚手速。  
 
 ## Code  
-程式部分分為土地的行為，怪物行為，射擊，UI，# Final Project - Monsters & Crops  
+程式部分分為土地的行為，怪物行為，射擊，中央樹，UI以及遊戲場景切換  
  
 ### 土地行為  
 在ground.cs上有一bool值判斷現在是否為種植模式(所有動作會暫停)描述土地在遇到怪時會被扣血，並根據儲存在planter.cs中該土地種植的作物種類判斷扣血的倍數，還有寫上在被怪物攻擊時土地會變成紅色，怪物被消滅時就會變回原來顏色。  
@@ -41,3 +41,9 @@
 在picker.cs當中，如果在射擊模式下點擊滑鼠就會射出一道ray，並透過getcomponent去偵測是否射擊到三種怪物，若有射擊到怪物就會扣除怪物的血量。原先有做怪物被射擊到時會變紅色，但將怪物改成動畫後便無法更改顏色，最後我們改用血量條來讓玩家知道是否射擊到怪物。  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/picker.JPG)  
   
+### UI  
+UI的部分寫得較雜亂一點。在show_money以及show_blood分別各開一個script讓該text顯示金錢以及所選擇的土地(若有)的血量。
+而call_show_reward以及call_show_store中，根據玩家在dropdown中所選擇到的項目，將欲給出的提示送到show_reward後在下面的畫面中給予相對應的提示。  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/call_show_reward.JPG)  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/call_show_store.JPG)  
+

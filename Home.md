@@ -37,4 +37,7 @@
 而在monster_generator.cs中，時間一到便會產生一個隨機數，並在四個角落的底線地方以那個隨機數作為怪物的初始位置。決定怪物的生成種類也是依一定比例隨機生成一個float並判斷其區間，同時根據關卡不同，怪物的比例會改變，生成時間亦會加快。  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/monster_generator.JPG)  
 
-###
+### 射擊  
+在picker.cs當中，如果在射擊模式下點擊滑鼠就會射出一道ray，並透過getcomponent去偵測是否射擊到三種怪物，若有射擊到怪物就會扣除怪物的血量。原先有做怪物被射擊到時會變紅色，但將怪物改成動畫後便無法更改顏色，最後我們改用血量條來讓玩家知道是否射擊到怪物。  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/picker.JPG)  
+  

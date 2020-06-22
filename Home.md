@@ -28,6 +28,10 @@
 另外還描述了plant這個function，在其他地方呼叫這個函式時會傳入一整數型的input，告知現在要種植的作物是哪種植物，並且記錄其種植時間，植物的物件，以及植物種類，然後再將其掛在該片土地之下，這樣土地或被怪物消滅植物可以連同一起消失。
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/planter01.JPG)  
 
+### 中央樹  
+在遊戲一開始便藉由centertree.cs在正中央的土地種植一顆樹，而只要不是在種植模式下便會自動扣時間直至零為止。而每過50秒樹便會長大一開始大小的0.2倍。另外在此script中也掛上商店中的灌溉功能，加速中央樹的成長速度。  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/centertree.JPG)  
+
 ### 怪物行為  
 由於一共有三種怪物，且其速度以及血量初始值還有最初的角度都不同，因此為求方便直接做三個scripts分別描述與紀錄他們的資訊，但內容大同小異。  
 在monster_XX.cs中，主要是先定義怪物一開始進場需要轉到面向土地的位置，並且描述不同動畫間的切換，包括行走中以及攻擊。有趣的一點是，若是怪物在被消滅後直接destory它的話，土地無法感應到接收到ontriggerexit，因此會一直呈現在trigger的狀態，因此我們讓怪物在血量歸零時會先位移到畫面外再destory，這樣土地就會先觸發ontriggerexit了。另外由於一些不清楚的原因雖然怪物會先被移開再destroy，但有時土地依然會沒有接收到ontriggerexit，因此我們重複使其迭代兩次(bool died與died2)才克服這個困難。而怪物在破壞其眼前的土地後會轉而朝向(0,0,0)繼續前進。  
@@ -46,4 +50,5 @@ UI的部分寫得較雜亂一點。在show_money以及show_blood分別各開一�
 而call_show_reward以及call_show_store中，根據玩家在dropdown中所選擇到的項目，將欲給出的提示送到show_reward後在下面的畫面中給予相對應的提示。  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/call_show_reward.JPG)  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/call_show_store.JPG)  
-
+在GameUI.cs中，則處理包括種植鍵會在我們選定土地後才會在遊戲畫面上出現，以及按下種植和花費鍵後分別call相對應的函式去執行我們要執行的事。而花費鍵又需要判斷目前剩餘的金錢數量是否大於欲花費的金錢數量，若否則在下面通知玩家目前金錢數量不足。
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/gameUI.JPG)  

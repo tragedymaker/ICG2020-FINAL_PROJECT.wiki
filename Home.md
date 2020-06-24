@@ -62,7 +62,7 @@ UI這裡有時候輸出的時候，雖然有注意Pivot和Anchor的數值，但�
 
 ###怪物動畫和血條  
 我們在怪物的prefab上掛上Animator,新建一個animator controller，創建待機、走路和攻擊的狀態(state)，連接三個狀態(transition)，設定兩個bool，分別掛入各monster控制的script，當他生成之後，walk的bool=true，而當碰觸到農地的時候，walk則false且bool attack=true。  
-![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/animator controller.jpg)  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/animator-controller.jpg)  
 為了可以讓玩家清楚知道有點擊到怪獸，且怪獸的血量還剩下多少，我在怪獸的prefab裡面掛上Canvas，將血量條及血量框以image載入，並且設定image的fill type為filled且為橫向，則寫HP script，讀出當下怪物的血量，換算成比例顯示在filled的bar上。  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/HP.jpg)  
 

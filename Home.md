@@ -75,3 +75,6 @@ UI這裡有時候輸出的時候，雖然有注意Pivot和Anchor的數值，但�
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/Scene.jpg)  
 在執行檔中，我們在End Game用Application.quit可以順利結束，但在網頁版上就只能Restart。
 
+## 分工
+魏士傑：遊戲主要架構程式部分，包含怪物生成、怪物動作、植物種植、植物收成、金錢應用、相機、射擊  
+邱筠雅：場景佈置、遊戲構想、怪物血條的程式部分、遊戲畫面切換程式部分、怪物動畫

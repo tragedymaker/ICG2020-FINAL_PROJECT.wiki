@@ -52,3 +52,22 @@ UI的部分寫得較雜亂一點。在show_money以及show_blood分別各開一�
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/call_show_store.JPG)  
 在GameUI.cs中，則處理包括種植鍵會在我們選定土地後才會在遊戲畫面上出現，以及按下種植和花費鍵後分別call相對應的函式去執行我們要執行的事。而花費鍵又需要判斷目前剩餘的金錢數量是否大於欲花費的金錢數量，若否則在下面通知玩家目前金錢數量不足。  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/gameUI.JPG)  
+在花費的項目(store)裡面，我們利用dropdown做了三種，分別是灌溉中央的樹、提高攻擊怪物的一次點擊扣血量，每次升級要花現在等級*200的錢提高難度。    
+利用scroll rect將tip可以顯示在有限的範圍裏面，可以讓畫面較乾淨。  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/store-dropdown.JPG)  
+在四個面的camera下裝上Canvas，將模式(UI Scale Mode)調整成跟隨camera，顯示四個camera目前是在上、下、左或右側的畫面。  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/uptoright.JPG)  
+UI這裡有時候輸出的時候，雖然有注意Pivot和Anchor的數值，但有時候畫面還是會被切掉，後來把值都調到0.5之後，才能順利在各個螢幕畫面大小下都能玩。
+字形的部分，去下載了Jazz的字形，畫面較美觀。
+
+###怪物動畫和血條  
+我們在怪物的prefab上掛上Animator,新建一個animator controller，創建待機、走路和攻擊的狀態(state)，連接三個狀態(transition)，設定兩個bool，分別掛入各monster控制的script，當他生成之後，walk的bool=true，而當碰觸到農地的時候，walk則false且bool attack=true。  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/animator controller.JPG)  
+為了可以讓玩家清楚知道有點擊到怪獸，且怪獸的血量還剩下多少，我在怪獸的prefab裡面掛上Canvas，將血量條及血量框以image載入，並且設定image的fill type為filled且為橫向，則寫HP script，讀出當下怪物的血量，換算成比例顯示在filled的bar上。  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/HP.JPG)  
+
+### 畫面切換
+在開始畫面(Start Scene)裡，在Button(start)上掛上Go To Scene On Click的script，在File>>Build Settings>>Scenes In Build中將各畫面編號，利用UnityEngine的SceneManagement，讓點擊按鈕的時候，可以跳到指定的場景，Win和Lose失敗的畫面也差不多是同一個邏輯做出來的。  
+![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/Scene.JPG)  
+在執行檔中，我們在End Game用Application.quit可以順利結束，但在網頁版上就只能Restart。
+

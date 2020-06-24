@@ -50,5 +50,5 @@ UI的部分寫得較雜亂一點。在show_money以及show_blood分別各開一�
 而call_show_reward以及call_show_store中，根據玩家在dropdown中所選擇到的項目，將欲給出的提示送到show_reward後在下面的畫面中給予相對應的提示。  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/call_show_reward.JPG)  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/call_show_store.JPG)  
-在GameUI.cs中，則處理包括種植鍵會在我們選定土地後才會在遊戲畫面上出現，以及按下種植和花費鍵後分別call相對應的函式去執行我們要執行的事。而花費鍵又需要判斷目前剩餘的金錢數量是否大於欲花費的金錢數量，若否則在下面通知玩家目前金錢數量不足。
+在GameUI.cs中，則處理包括種植鍵會在我們選定土地後才會在遊戲畫面上出現，以及按下種植和花費鍵後分別call相對應的函式去執行我們要執行的事。而花費鍵又需要判斷目前剩餘的金錢數量是否大於欲花費的金錢數量，若否則在下面通知玩家目前金錢數量不足。  
 ![image](https://github.com/tragedymaker/ICG2020-FINAL_PROJECT/blob/master/img/gameUI.JPG)  

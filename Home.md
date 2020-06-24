@@ -1,4 +1,6 @@
 # Final Project - Monsters & Crops  
+## Game Link
+http://homepage.ntu.edu.tw/~r07522113/?fbclid=IwAR1gVbwC0xzijF2YqasWHtGpCSLTP2kXkb6kTKlnkTKpZH_lOEN5SJ8--K8
 ## Game Introduction  
 透過射擊怪物以消滅他們的方式保衛自己的莊園，並且在自己的莊園種植不同種的植物，收成後換取現金以實現不同種的目的，直到正中間的樹成長到最大就能贏下遊戲。  
 
